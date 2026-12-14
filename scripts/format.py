@@ -41,11 +41,44 @@ def just_formatter_group(*, check: bool) -> FormatterGroup:
 
 
 def rust_formatter_group(*, check: bool) -> FormatterGroup:
-    args = ["cargo", "fmt", "--", "--config", "imports_granularity=Item"]
+    cwd = REPO_ROOT / "codex-rs"
+    files = [
+        os.path.relpath(REPO_ROOT / os.fsdecode(entry), cwd)
+        for entry in subprocess.check_output(
+            [
+                "git",
+                "ls-files",
+                "-z",
+                "--cached",
+                "--others",
+                "--exclude-standard",
+                "--",
+                "*.rs",
+            ],
+            cwd=REPO_ROOT,
+        ).split(b"\0")
+        if entry
+        and (path := REPO_ROOT / os.fsdecode(entry)).is_file()
+        and not path.is_symlink()
+    ]
+    files = sorted([f"./{f}" if f.startswith("-") else f for f in files])
+
+    args = [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config-path",
+        str(cwd / "rustfmt.toml"),
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+    ]
     if check:
         args.append("--check")
-    command = Command(tuple(args), REPO_ROOT / "codex-rs")
-    return FormatterGroup("Rust", (command,))
+
+    commands = [
+        Command(tuple(args + files[i : i + 64]), cwd) for i in range(0, len(files), 64)
+    ]
+    return FormatterGroup("Rust", tuple(commands))
 
 
 def buildifier_formatter_group(*, check: bool) -> FormatterGroup:
