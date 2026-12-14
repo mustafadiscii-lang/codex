@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import functools
+import time
 from dataclasses import dataclass
 from typing import AsyncIterator, Iterator
 
@@ -9,6 +11,7 @@ from ._approval_mode import (
     _approval_mode_override_settings,
     _approval_mode_settings,
 )
+from .errors import InvalidRequestError
 from ._initialize_metadata import validate_initialize_metadata
 from ._inputs import (
     ImageInput as ImageInput,
@@ -718,6 +721,37 @@ class AsyncThread:
         return await self._codex._client.thread_compact(self.id)
 
 
+
+def _retry_start(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        attempts = 0
+        while attempts < 5:
+            try:
+                return func(*args, **kwargs)
+            except InvalidRequestError as exc:
+                if "no active turn to" in str(exc) and attempts < 4:
+                    attempts += 1
+                    time.sleep(0.05)
+                else:
+                    raise
+    return wrapper
+
+def _retry_start_async(func):
+    @functools.wraps(func)
+    async def wrapper(*args, **kwargs):
+        attempts = 0
+        while attempts < 5:
+            try:
+                return await func(*args, **kwargs)
+            except InvalidRequestError as exc:
+                if "no active turn to" in str(exc) and attempts < 4:
+                    attempts += 1
+                    await asyncio.sleep(0.05)
+                else:
+                    raise
+    return wrapper
+
 @dataclass(slots=True)
 class TurnHandle:
     """Control and consume a synchronous turn after it has started."""
@@ -726,6 +760,7 @@ class TurnHandle:
     thread_id: str
     id: str
 
+    @_retry_start
     def steer(self, input: RunInput) -> TurnSteerResponse:
         """Send additional input to this active turn."""
         return self._client.turn_steer(
@@ -734,6 +769,7 @@ class TurnHandle:
             _to_wire_input(_normalize_run_input(input)),
         )
 
+    @_retry_start
     def interrupt(self) -> TurnInterruptResponse:
         """Request interruption of this active turn."""
         return self._client.turn_interrupt(self.thread_id, self.id)
@@ -771,6 +807,7 @@ class AsyncTurnHandle:
     thread_id: str
     id: str
 
+    @_retry_start_async
     async def steer(self, input: RunInput) -> TurnSteerResponse:
         """Send additional input to this active turn."""
         await self._codex._ensure_initialized()
@@ -780,6 +817,7 @@ class AsyncTurnHandle:
             _to_wire_input(_normalize_run_input(input)),
         )
 
+    @_retry_start_async
     async def interrupt(self) -> TurnInterruptResponse:
         """Request interruption of this active turn."""
         await self._codex._ensure_initialized()
