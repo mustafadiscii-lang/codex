@@ -3,7 +3,16 @@ $triplet = switch($env:TARGET) { 'x86_64-pc-windows-msvc' { 'x64-windows' } 'aar
 $hostTriplet = if($env:RUNNER_ARCH -eq 'ARM64') { 'arm64-windows' } else { 'x64-windows' }
 $manifest = Join-Path $env:GITHUB_WORKSPACE '.github/voice-sdk'
 $install = Join-Path $env:RUNNER_TEMP 'voice-sdk'
-vcpkg install "--x-manifest-root=$manifest" "--x-install-root=$install" "--triplet=$triplet" "--host-triplet=$hostTriplet"
+$ports=Join-Path $env:RUNNER_TEMP 'voice-ports'
+$baseline = (Get-Content -Raw (Join-Path $manifest 'vcpkg.json') | ConvertFrom-Json).'builtin-baseline'
+git init -q $ports
+if ($LASTEXITCODE -ne 0) {throw 'git failed'}
+git -C $ports fetch --depth=1 https://github.com/microsoft/vcpkg.git $baseline
+if ($LASTEXITCODE -ne 0) {throw 'git failed'}
+git -C $ports checkout -q --detach FETCH_HEAD
+if ($LASTEXITCODE -ne 0) {throw 'git failed'}
+if ((git -C $ports rev-parse HEAD) -ne $baseline){throw 'bad ref'}
+vcpkg install "--vcpkg-root=$ports" "--x-manifest-root=$manifest" "--x-install-root=$install" "--triplet=$triplet" "--host-triplet=$hostTriplet"
 if ($LASTEXITCODE -ne 0) { throw "Voice SDK command failed with code $LASTEXITCODE" }
 $pkg = Join-Path $install "$hostTriplet/tools/pkgconf/pkgconf.exe"
 $sdk = Join-Path $install $triplet
