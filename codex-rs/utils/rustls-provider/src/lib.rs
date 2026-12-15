@@ -37,3 +37,27 @@ fn provider_supports_required_signature_scheme(provider: &rustls::crypto::Crypto
         .supported_schemes()
         .contains(&REQUIRED_SIGNATURE_SCHEME)
 }
+
+fn provider() -> std::sync::Arc<rustls::crypto::CryptoProvider> {
+    ensure_rustls_crypto_provider();
+    match rustls::crypto::CryptoProvider::get_default() {
+        Some(p) => std::sync::Arc::clone(p),
+        None => panic!("rustls provider missing"),
+    }
+}
+
+pub fn client_builder(
+    versions: &[&'static rustls::SupportedProtocolVersion],
+) -> rustls::ConfigBuilder<rustls::ClientConfig, rustls::WantsVerifier> {
+    rustls::ClientConfig::builder_with_provider(provider())
+        .with_protocol_versions(versions)
+        .unwrap_or_else(|err| panic!("incompatible TLS provider: {err}"))
+}
+
+pub fn server_builder(
+    versions: &[&'static rustls::SupportedProtocolVersion],
+) -> rustls::ConfigBuilder<rustls::ServerConfig, rustls::WantsVerifier> {
+    rustls::ServerConfig::builder_with_provider(provider())
+        .with_protocol_versions(versions)
+        .unwrap_or_else(|err| panic!("incompatible TLS provider: {err}"))
+}
