@@ -12,8 +12,6 @@ use crate::TaskStatus;
 use crate::TaskSummary;
 use crate::TurnAttempt;
 use crate::api::TaskText;
-use chrono::DateTime;
-use chrono::Utc;
 
 use codex_api::SharedAuthProvider;
 use codex_backend_client as backend;
@@ -718,13 +716,11 @@ mod api {
         }
     }
 
-    fn parse_timestamp_value(v: Option<&Value>) -> Option<DateTime<Utc>> {
+    fn parse_timestamp_value(v: Option<&Value>) -> Option<jiff::Timestamp> {
         let ts = v?.as_f64()?;
         let secs = ts as i64;
         let nanos = ((ts - secs as f64) * 1_000_000_000.0) as u32;
-        Some(DateTime::<Utc>::from(
-            std::time::UNIX_EPOCH + std::time::Duration::new(secs.max(0) as u64, nanos),
-        ))
+        jiff::Timestamp::new(secs.max(0), nanos as i32).ok()
     }
 
     fn map_task_list_item_to_summary(src: backend::TaskListItem) -> TaskSummary {
@@ -774,15 +770,14 @@ mod api {
         TaskStatus::Pending
     }
 
-    fn parse_updated_at(ts: Option<&f64>) -> DateTime<Utc> {
+    fn parse_updated_at(ts: Option<&f64>) -> jiff::Timestamp {
         if let Some(v) = ts {
             let secs = *v as i64;
             let nanos = ((*v - secs as f64) * 1_000_000_000.0) as u32;
-            return DateTime::<Utc>::from(
-                std::time::UNIX_EPOCH + std::time::Duration::new(secs.max(0) as u64, nanos),
-            );
+            return jiff::Timestamp::new(secs.max(0), nanos as i32)
+                .unwrap_or_else(|_| jiff::Timestamp::now());
         }
-        Utc::now()
+        jiff::Timestamp::now()
     }
 
     fn env_label_from_status_display(v: Option<&HashMap<String, Value>>) -> Option<String> {
@@ -909,7 +904,7 @@ mod api {
 }
 
 fn append_error_log(message: &str) {
-    let ts = Utc::now().to_rfc3339();
+    let ts = jiff::Timestamp::now().to_string();
     if let Ok(mut f) = std::fs::OpenOptions::new()
         .create(true)
         .append(true)

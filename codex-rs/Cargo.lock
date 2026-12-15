@@ -423,7 +423,7 @@ version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
 dependencies = [
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -434,7 +434,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
 dependencies = [
  "anstyle",
  "once_cell_polyfill",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -449,7 +449,6 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
- "chrono",
  "codex-app-server-protocol",
  "codex-config",
  "codex-core",
@@ -460,6 +459,7 @@ dependencies = [
  "codex-protocol",
  "codex-utils-cargo-bin",
  "core_test_support",
+ "jiff 0.2.23",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -2030,7 +2030,7 @@ dependencies = [
  "crypto_box",
  "ed25519-dalek",
  "http 1.4.0",
- "jiff",
+ "jiff 0.2.23",
  "jsonwebtoken",
  "pretty_assertions",
  "rand 0.9.3",
@@ -2192,6 +2192,7 @@ dependencies = [
  "futures",
  "hmac 0.12.1",
  "http 1.4.0",
+ "jiff 0.2.23",
  "opentelemetry",
  "opentelemetry_sdk",
  "pretty_assertions",
@@ -2337,7 +2338,6 @@ dependencies = [
  "anyhow",
  "axum",
  "base64 0.22.1",
- "chrono",
  "clap",
  "codex-api",
  "codex-app-server-protocol",
@@ -2355,6 +2355,7 @@ dependencies = [
  "gethostname",
  "hmac 0.12.1",
  "httpdate",
+ "jiff 0.2.23",
  "jsonwebtoken",
  "owo-colors",
  "pretty_assertions",
@@ -2529,7 +2530,6 @@ dependencies = [
  "app_test_support",
  "assert_cmd",
  "assert_matches",
- "chrono",
  "clap",
  "clap_complete",
  "codex-api",
@@ -2586,6 +2586,7 @@ dependencies = [
  "futures",
  "http 1.4.0",
  "insta",
+ "jiff 0.2.23",
  "libc",
  "os_info",
  "owo-colors",
@@ -2641,7 +2642,7 @@ dependencies = [
  "codex-otel",
  "codex-protocol",
  "hmac 0.12.1",
- "jiff",
+ "jiff 0.2.23",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -2657,7 +2658,6 @@ name = "codex-cloud-tasks"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "chrono",
  "clap",
  "codex-cloud-tasks-client",
  "codex-cloud-tasks-mock-client",
@@ -2671,6 +2671,7 @@ dependencies = [
  "crossterm",
  "http 1.4.0",
  "insta",
+ "jiff 0.2.23",
  "owo-colors",
  "pretty_assertions",
  "ratatui",
@@ -2690,11 +2691,11 @@ name = "codex-cloud-tasks-client"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "chrono",
  "codex-api",
  "codex-backend-client",
  "codex-git-utils",
  "codex-http-client",
+ "jiff 0.2.23",
  "serde",
  "serde_json",
  "thiserror 2.0.18",
@@ -2704,9 +2705,9 @@ dependencies = [
 name = "codex-cloud-tasks-mock-client"
 version = "0.0.0"
 dependencies = [
- "chrono",
  "codex-cloud-tasks-client",
  "diffy",
+ "jiff 0.2.23",
 ]
 
 [[package]]
@@ -2999,6 +3000,7 @@ dependencies = [
  "image",
  "indexmap 2.15.0",
  "insta",
+ "jiff 0.2.23",
  "libc",
  "maplit",
  "once_cell",
@@ -3066,7 +3068,6 @@ name = "codex-core-plugins"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "chrono",
  "codex-analytics",
  "codex-app-server-protocol",
  "codex-config",
@@ -3093,6 +3094,7 @@ dependencies = [
  "flate2",
  "futures",
  "http 1.4.0",
+ "jiff 0.2.23",
  "libc",
  "pretty_assertions",
  "regex",
@@ -3340,7 +3342,7 @@ dependencies = [
  "codex-rollout",
  "codex-thread-store",
  "codex-utils-output-truncation",
- "jiff",
+ "jiff 0.2.23",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -3451,7 +3453,7 @@ dependencies = [
  "codex-utils-pty",
  "futures",
  "gix",
- "jiff",
+ "jiff 0.2.23",
  "once_cell",
  "pretty_assertions",
  "regex",
@@ -3470,7 +3472,6 @@ name = "codex-goal-extension"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "chrono",
  "codex-analytics",
  "codex-core",
  "codex-extension-api",
@@ -3481,6 +3482,7 @@ dependencies = [
  "codex-tools",
  "codex-utils-absolute-path",
  "codex-utils-template",
+ "jiff 0.2.23",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -3583,7 +3585,6 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "async-channel",
- "chrono",
  "codex-config",
  "codex-plugin",
  "codex-protocol",
@@ -3592,6 +3593,7 @@ dependencies = [
  "codex-utils-path-uri",
  "codex-utils-pty",
  "futures",
+ "jiff 0.2.23",
  "pretty_assertions",
  "regex",
  "schemars 0.8.22",
@@ -3730,7 +3732,6 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
- "chrono",
  "codex-agent-identity",
  "codex-config",
  "codex-http-client",
@@ -3744,6 +3745,7 @@ dependencies = [
  "codex-workload-identity",
  "core_test_support",
  "http 1.4.0",
+ "jiff 0.2.23",
  "jsonwebtoken",
  "keyring",
  "once_cell",
@@ -3965,13 +3967,13 @@ dependencies = [
 name = "codex-models-manager"
 version = "0.0.0"
 dependencies = [
- "chrono",
  "codex-collaboration-mode-templates",
  "codex-http-client",
  "codex-login",
  "codex-otel",
  "codex-protocol",
  "codex-utils-output-truncation",
+ "jiff 0.2.23",
  "pretty_assertions",
  "serde",
  "serde_json",
@@ -4004,7 +4006,7 @@ dependencies = [
  "codex-utils-rustls-provider",
  "codex-windows-sandbox",
  "globset",
- "jiff",
+ "jiff 0.2.23",
  "opentelemetry",
  "pretty_assertions",
  "rama-core",
@@ -4062,7 +4064,7 @@ dependencies = [
  "eventsource-stream",
  "gethostname",
  "http 1.4.0",
- "jiff",
+ "jiff 0.2.23",
  "libc",
  "opentelemetry",
  "opentelemetry-appender-tracing",
@@ -4665,6 +4667,7 @@ dependencies = [
  "image",
  "insta",
  "itertools 0.14.0",
+ "jiff 0.2.23",
  "lazy_static",
  "libc",
  "pathdiff",
@@ -5062,7 +5065,6 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
- "chrono",
  "codex-otel",
  "codex-protocol",
  "codex-utils-absolute-path",
@@ -5071,6 +5073,7 @@ dependencies = [
  "dirs-next",
  "dunce",
  "glob",
+ "jiff 0.2.23",
  "pretty_assertions",
  "rand 0.8.6",
  "serde",
@@ -6244,7 +6247,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users 0.5.2",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6591,7 +6594,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6741,7 +6744,7 @@ checksum = "0ce92ff622d6dadf7349484f42c93271a0d49b7cc4d466a936405bacbe10aa78"
 dependencies = [
  "cfg-if",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7236,7 +7239,7 @@ dependencies = [
  "gobject-sys",
  "libc",
  "system-deps",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7441,7 +7444,7 @@ dependencies = [
  "bstr",
  "gix-error",
  "itoa",
- "jiff",
+ "jiff 0.2.23",
  "smallvec",
 ]
 
@@ -8789,7 +8792,7 @@ dependencies = [
  "libc",
  "percent-encoding",
  "pin-project-lite",
- "socket2 0.5.10",
+ "socket2 0.6.7",
  "system-configuration 0.7.0",
  "tokio",
  "tower-service",
@@ -9363,7 +9366,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
 dependencies = [
  "hermit-abi",
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -9423,13 +9426,36 @@ version = "0.2.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1a3546dc96b6d42c5f24902af9e2538e82e39ad350b0c766eb3fbf2d8f3d8359"
 dependencies = [
- "jiff-static",
+ "jiff-static 0.2.23",
  "jiff-tzdb-platform",
  "log",
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "jiff"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+dependencies = [
+ "jiff-core",
+ "jiff-static 1.1.1",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+dependencies = [
+ "log",
 ]
 
 [[package]]
@@ -9441,6 +9467,18 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -10370,7 +10408,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -11085,7 +11123,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
 dependencies = [
  "libc",
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -12022,7 +12060,7 @@ dependencies = [
  "quinn-udp 0.5.14",
  "rustc-hash",
  "rustls",
- "socket2 0.5.10",
+ "socket2 0.6.7",
  "thiserror 2.0.18",
  "tokio",
  "tracing",
@@ -12059,7 +12097,7 @@ dependencies = [
  "cfg_aliases 0.2.1",
  "libc",
  "once_cell",
- "socket2 0.5.10",
+ "socket2 0.6.7",
  "tracing",
  "windows-sys 0.60.2",
 ]
@@ -12073,8 +12111,8 @@ dependencies = [
  "cfg_aliases 0.2.1",
  "libc",
  "log",
- "socket2 0.5.10",
- "windows-sys 0.52.0",
+ "socket2 0.6.7",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -12928,22 +12966,23 @@ dependencies = [
 
 [[package]]
 name = "rmcp"
-version = "3.9.0"
+version = "3.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d24a7e92f4bcaa36b97fa93c4fa7ca8f3e669eced949345b3462dba333c7f909"
+checksum = "fc4fa9a7558c480e1817c0f02e9a73782001ac1f47fb9d26cc073915963282ea"
 dependencies = [
  "async-trait",
  "base64 0.23.0",
  "bytes",
- "chrono",
  "futures",
  "http 1.4.0",
  "http-body",
  "http-body-util",
  "indexmap 2.15.0",
+ "jiff 1.1.1",
  "libc",
  "oauth2",
  "pastey",
+ "percent-encoding",
  "pin-project-lite",
  "process-wrap",
  "rand 0.10.5",
@@ -12960,6 +12999,8 @@ dependencies = [
  "tokio-util",
  "tower-service",
  "tracing",
+ "unicode-general-category",
+ "unicode-normalization",
  "url",
  "uuid",
 ]
@@ -13341,7 +13382,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.4.15",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -13354,7 +13395,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -13573,7 +13614,6 @@ version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2b42f36aa1cd011945615b92222f6bf73c599a102a300334cd7f8dbeec726cc"
 dependencies = [
- "chrono",
  "dyn-clone",
  "ref-cast",
  "schemars_derive 1.2.1",
@@ -14313,7 +14353,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -14449,7 +14489,6 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "cfg-if",
- "chrono",
  "crc",
  "crossbeam-queue",
  "either",
@@ -14527,7 +14566,6 @@ dependencies = [
  "bitflags 2.13.2",
  "byteorder",
  "bytes",
- "chrono",
  "crc",
  "digest 0.11.3",
  "dotenvy",
@@ -14557,7 +14595,6 @@ dependencies = [
  "base64 0.22.1",
  "bitflags 2.13.2",
  "byteorder",
- "chrono",
  "crc",
  "dotenvy",
  "etcetera",
@@ -14592,7 +14629,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "88b6b78a34ddcb1db4046d462db8f79cee811019d7297b99fca8fac5de26672e"
 dependencies = [
  "atoi",
- "chrono",
  "flume",
  "form_urlencoded",
  "futures-channel",
@@ -15165,7 +15201,7 @@ dependencies = [
  "getrandom 0.4.2",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -15221,7 +15257,7 @@ dependencies = [
  "parking_lot",
  "rustix 1.1.6",
  "signal-hook",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -17039,7 +17075,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

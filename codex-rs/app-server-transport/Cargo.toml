@@ -56,7 +56,7 @@ url = { workspace = true }
 uuid = { workspace = true, features = ["serde", "v7"] }
 
 [dev-dependencies]
-chrono = { workspace = true }
+jiff = { workspace = true, features = ["serde"] }
 codex-config = { workspace = true }
 codex-protocol = { workspace = true }
 pretty_assertions = { workspace = true }
