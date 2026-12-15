@@ -36,22 +36,38 @@ shown that modifying the same entry in the same (almost simultaneous) order from
 different threads produces different results on different runs.
 */
 
-use super::credential::{Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi};
-use super::error::{Error as ErrorCode, Result};
-use byteorder::{ByteOrder, LittleEndian};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::error::Error as ErrorCode;
+use super::error::Result;
+use byteorder::ByteOrder;
+use byteorder::LittleEndian;
 use std::collections::HashMap;
 use std::iter::once;
 use std::mem::MaybeUninit;
 use std::str;
-use windows_sys::Win32::Foundation::{
-    GetLastError, ERROR_BAD_USERNAME, ERROR_INVALID_FLAGS, ERROR_INVALID_PARAMETER,
-    ERROR_NOT_FOUND, ERROR_NO_SUCH_LOGON_SESSION, FILETIME,
-};
-use windows_sys::Win32::Security::Credentials::{
-    CredDeleteW, CredFree, CredReadW, CredWriteW, CREDENTIALW, CREDENTIAL_ATTRIBUTEW, CRED_FLAGS,
-    CRED_MAX_CREDENTIAL_BLOB_SIZE, CRED_MAX_GENERIC_TARGET_NAME_LENGTH, CRED_MAX_STRING_LENGTH,
-    CRED_MAX_USERNAME_LENGTH, CRED_PERSIST_ENTERPRISE, CRED_TYPE_GENERIC,
-};
+use windows_sys::Win32::Foundation::ERROR_BAD_USERNAME;
+use windows_sys::Win32::Foundation::ERROR_INVALID_FLAGS;
+use windows_sys::Win32::Foundation::ERROR_INVALID_PARAMETER;
+use windows_sys::Win32::Foundation::ERROR_NO_SUCH_LOGON_SESSION;
+use windows_sys::Win32::Foundation::ERROR_NOT_FOUND;
+use windows_sys::Win32::Foundation::FILETIME;
+use windows_sys::Win32::Foundation::GetLastError;
+use windows_sys::Win32::Security::Credentials::CRED_FLAGS;
+use windows_sys::Win32::Security::Credentials::CRED_MAX_CREDENTIAL_BLOB_SIZE;
+use windows_sys::Win32::Security::Credentials::CRED_MAX_GENERIC_TARGET_NAME_LENGTH;
+use windows_sys::Win32::Security::Credentials::CRED_MAX_STRING_LENGTH;
+use windows_sys::Win32::Security::Credentials::CRED_MAX_USERNAME_LENGTH;
+use windows_sys::Win32::Security::Credentials::CRED_PERSIST_ENTERPRISE;
+use windows_sys::Win32::Security::Credentials::CRED_TYPE_GENERIC;
+use windows_sys::Win32::Security::Credentials::CREDENTIAL_ATTRIBUTEW;
+use windows_sys::Win32::Security::Credentials::CREDENTIALW;
+use windows_sys::Win32::Security::Credentials::CredDeleteW;
+use windows_sys::Win32::Security::Credentials::CredFree;
+use windows_sys::Win32::Security::Credentials::CredReadW;
+use windows_sys::Win32::Security::Credentials::CredWriteW;
 use zeroize::Zeroize;
 
 /// The representation of a Windows Generic credential.
@@ -519,9 +535,10 @@ fn wrap(code: u32) -> Box<dyn std::error::Error + Send + Sync> {
 mod tests {
     use super::*;
 
-    use crate::credential::CredentialPersistence;
-    use crate::tests::{generate_random_string, generate_random_string_of_len};
     use crate::Entry;
+    use crate::credential::CredentialPersistence;
+    use crate::tests::generate_random_string;
+    use crate::tests::generate_random_string_of_len;
 
     #[test]
     fn test_persistence() {

@@ -184,8 +184,10 @@ are not recommended, as they may cause the RPC mechanism to fail.
 use log::debug;
 use std::collections::HashMap;
 
-pub use credential::{Credential, CredentialBuilder};
-pub use error::{Error, Result};
+pub use credential::Credential;
+pub use credential::CredentialBuilder;
+pub use error::Error;
+pub use error::Result;
 
 pub mod mock;
 
@@ -524,7 +526,10 @@ doc_comment::doctest!("../README.md", readme);
 // Since iOS doesn't use any of these generics, we allow dead code.
 #[allow(dead_code)]
 mod tests {
-    use super::{credential::CredentialApi, Entry, Error, Result};
+    use super::Entry;
+    use super::Error;
+    use super::Result;
+    use super::credential::CredentialApi;
     use std::collections::HashMap;
 
     /// Create a platform-specific credential given the constructor, service, and user

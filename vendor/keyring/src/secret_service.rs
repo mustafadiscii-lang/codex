@@ -90,15 +90,33 @@ issue for more details and possible workarounds.
 use std::collections::HashMap;
 
 #[cfg(not(feature = "async-secret-service"))]
-use dbus_secret_service::{Collection, EncryptionType, Error, Item, SecretService};
+use dbus_secret_service::Collection;
+#[cfg(not(feature = "async-secret-service"))]
+use dbus_secret_service::EncryptionType;
+#[cfg(not(feature = "async-secret-service"))]
+use dbus_secret_service::Error;
+#[cfg(not(feature = "async-secret-service"))]
+use dbus_secret_service::Item;
+#[cfg(not(feature = "async-secret-service"))]
+use dbus_secret_service::SecretService;
 #[cfg(feature = "async-secret-service")]
-use secret_service::{
-    blocking::{Collection, Item, SecretService},
-    EncryptionType, Error,
-};
+use secret_service::EncryptionType;
+#[cfg(feature = "async-secret-service")]
+use secret_service::Error;
+#[cfg(feature = "async-secret-service")]
+use secret_service::blocking::Collection;
+#[cfg(feature = "async-secret-service")]
+use secret_service::blocking::Item;
+#[cfg(feature = "async-secret-service")]
+use secret_service::blocking::SecretService;
 
-use super::credential::{Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi};
-use super::error::{decode_password, Error as ErrorCode, Result};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::error::Error as ErrorCode;
+use super::error::Result;
+use super::error::decode_password;
 
 /// The representation of an item in the secret-service.
 ///
@@ -605,11 +623,14 @@ fn wrap(err: Error) -> Box<dyn std::error::Error + Send + Sync> {
 
 #[cfg(test)]
 mod tests {
+    use crate::Entry;
+    use crate::Error;
     use crate::credential::CredentialPersistence;
-    use crate::{tests::generate_random_string, Entry, Error};
+    use crate::tests::generate_random_string;
     use std::collections::HashMap;
 
-    use super::{default_credential_builder, SsCredential};
+    use super::SsCredential;
+    use super::default_credential_builder;
 
     #[test]
     fn test_persistence() {
@@ -846,9 +867,13 @@ mod tests {
 
     fn delete_collection(name: &str) {
         #[cfg(not(feature = "async-secret-service"))]
-        use dbus_secret_service::{EncryptionType, SecretService};
+        use dbus_secret_service::EncryptionType;
+        #[cfg(not(feature = "async-secret-service"))]
+        use dbus_secret_service::SecretService;
         #[cfg(feature = "async-secret-service")]
-        use secret_service::{blocking::SecretService, EncryptionType};
+        use secret_service::EncryptionType;
+        #[cfg(feature = "async-secret-service")]
+        use secret_service::blocking::SecretService;
 
         let ss =
             SecretService::connect(EncryptionType::Plain).expect("Can't connect to secret service");
@@ -858,9 +883,13 @@ mod tests {
 
     fn create_v1_entry(name: &str, password: &str) {
         #[cfg(not(feature = "async-secret-service"))]
-        use dbus_secret_service::{EncryptionType, SecretService};
+        use dbus_secret_service::EncryptionType;
+        #[cfg(not(feature = "async-secret-service"))]
+        use dbus_secret_service::SecretService;
         #[cfg(feature = "async-secret-service")]
-        use secret_service::{blocking::SecretService, EncryptionType};
+        use secret_service::EncryptionType;
+        #[cfg(feature = "async-secret-service")]
+        use secret_service::blocking::SecretService;
 
         let cred = SsCredential::new_with_no_target(name, name)
             .expect("Can't create credential with no target");

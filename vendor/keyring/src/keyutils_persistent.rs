@@ -32,12 +32,16 @@ want details about how the underlying storage is handled.
 
 use log::debug;
 
-use super::credential::{
-    Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi, CredentialPersistence,
-};
-use super::error::{Error, Result};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::credential::CredentialPersistence;
+use super::error::Error;
+use super::error::Result;
 use super::keyutils::KeyutilsCredential;
-use super::secret_service::{SsCredential, SsCredentialBuilder};
+use super::secret_service::SsCredential;
+use super::secret_service::SsCredentialBuilder;
 
 /// Representation of a keyutils-persistent credential.
 ///
@@ -198,7 +202,8 @@ fn ambiguous_to_no_entry(err: Error) -> Error {
 
 #[cfg(test)]
 mod tests {
-    use crate::{Entry, Error};
+    use crate::Entry;
+    use crate::Error;
 
     use super::KeyutilsPersistentCredential;
 

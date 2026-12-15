@@ -22,12 +22,17 @@ ignores all the others. so clients can't use it to access or update any attribut
  */
 
 use security_framework::base::Error;
-use security_framework::passwords::{
-    delete_generic_password, get_generic_password, set_generic_password,
-};
+use security_framework::passwords::delete_generic_password;
+use security_framework::passwords::get_generic_password;
+use security_framework::passwords::set_generic_password;
 
-use super::credential::{Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi};
-use super::error::{decode_password, Error as ErrorCode, Result};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::error::Error as ErrorCode;
+use super::error::Result;
+use super::error::decode_password;
 
 /// The representation of a generic Keychain credential.
 ///

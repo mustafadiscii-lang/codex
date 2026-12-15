@@ -8,14 +8,14 @@ mod gettext;
 pub use fluent::FluentConfig;
 pub use gettext::GettextConfig;
 
+use std::fmt::Display;
 use std::fs::read_to_string;
 use std::io;
-use std::{
-    fmt::Display,
-    path::{Path, PathBuf},
-};
+use std::path::Path;
+use std::path::PathBuf;
 
-use log::{debug, error};
+use log::debug;
+use log::error;
 use serde_derive::Deserialize;
 use thiserror::Error;
 use unic_langid::LanguageIdentifier;
@@ -152,13 +152,18 @@ impl<'a> Crate<'a> {
     /// Identify the config which should be used for this crate, and
     /// the crate (either this crate or one of it's parents)
     /// associated with that config.
-    pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    pub fn active_config(
+        &self,
+    ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
         debug!("Resolving active config for {0}", self);
         match &self.i18n_config {
             Some(config) => {
                 if let Some(gettext_config) = &config.gettext {
                     if gettext_config.extract_to_parent {
-                        debug!("Resolving active config for {0}, extract_to_parent is true, so attempting to obtain parent config.", self);
+                        debug!(
+                            "Resolving active config for {0}, extract_to_parent is true, so attempting to obtain parent config.",
+                            self
+                        );
 
                         if self.parent.is_none() {
                             return Err(I18nConfigError::NoParentCrate(
@@ -256,7 +261,10 @@ impl<'a> Crate<'a> {
                             debug!("The parent of {0} at path {1:?} is a workspace", self, path);
                         }
                         I18nConfigError::NotACrate(path, WhyNotCrate::NoCargoToml) => {
-                            debug!("The parent of {0} at path {1:?} is not a valid crate with a Cargo.toml", self, path);
+                            debug!(
+                                "The parent of {0} at path {1:?} is not a valid crate with a Cargo.toml",
+                                self, path
+                            );
                         }
                         _ => {
                             error!(
@@ -301,7 +309,10 @@ impl<'a> Crate<'a> {
                     if this_is_subcrate {
                         Some(crt)
                     } else {
-                        debug!("Parent {0} does not have {1} correctly listed as one of its subcrates (currently: {2:?}) in its i18n config.", crt, self, config.subcrates);
+                        debug!(
+                            "Parent {0} does not have {1} correctly listed as one of its subcrates (currently: {2:?}) in its i18n config.",
+                            crt, self, config.subcrates
+                        );
                         None
                     }
                 }

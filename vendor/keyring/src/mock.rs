@@ -37,10 +37,14 @@ entry.set_password("test").expect("error has been cleared");
 use std::cell::RefCell;
 use std::sync::Mutex;
 
-use super::credential::{
-    Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi, CredentialPersistence,
-};
-use super::error::{decode_password, Error, Result};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::credential::CredentialPersistence;
+use super::error::Error;
+use super::error::Result;
+use super::error::decode_password;
 
 /// The concrete mock credential
 ///
@@ -237,9 +241,12 @@ pub fn default_credential_builder() -> Box<CredentialBuilder> {
 
 #[cfg(test)]
 mod tests {
-    use super::{default_credential_builder, MockCredential};
+    use super::MockCredential;
+    use super::default_credential_builder;
+    use crate::Entry;
+    use crate::Error;
     use crate::credential::CredentialPersistence;
-    use crate::{tests::generate_random_string, Entry, Error};
+    use crate::tests::generate_random_string;
 
     #[test]
     fn test_persistence() {

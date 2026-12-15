@@ -29,11 +29,17 @@ but this module controls the _account_ and _name_ attributes and
 ignores all the others. so clients can't use it to access or update any attributes.
  */
 use security_framework::base::Error;
-use security_framework::os::macos::keychain::{SecKeychain, SecPreferencesDomain};
+use security_framework::os::macos::keychain::SecKeychain;
+use security_framework::os::macos::keychain::SecPreferencesDomain;
 use security_framework::os::macos::passwords::find_generic_password;
 
-use super::credential::{Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi};
-use super::error::{decode_password, Error as ErrorCode, Result};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::error::Error as ErrorCode;
+use super::error::Result;
+use super::error::decode_password;
 
 /// The representation of a generic Keychain credential.
 ///
@@ -267,10 +273,13 @@ pub fn decode_error(err: Error) -> ErrorCode {
 
 #[cfg(test)]
 mod tests {
+    use crate::Entry;
+    use crate::Error;
     use crate::credential::CredentialPersistence;
-    use crate::{tests::generate_random_string, Entry, Error};
+    use crate::tests::generate_random_string;
 
-    use super::{default_credential_builder, MacCredential};
+    use super::MacCredential;
+    use super::default_credential_builder;
 
     #[test]
     fn test_persistence() {

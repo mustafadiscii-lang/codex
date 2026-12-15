@@ -1,9 +1,12 @@
 extern crate keyring;
 
-use clap::{Args, Parser};
+use clap::Args;
+use clap::Parser;
 use std::collections::HashMap;
 
-use keyring::{Entry, Error, Result};
+use keyring::Entry;
+use keyring::Error;
+use keyring::Result;
 
 fn main() {
     let mut args: Cli = Cli::parse();

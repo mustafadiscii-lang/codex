@@ -1,5 +1,7 @@
-use common::{generate_random_string, init_logger};
-use keyring::{Entry, Error};
+use common::generate_random_string;
+use common::init_logger;
+use keyring::Entry;
+use keyring::Error;
 
 mod common;
 

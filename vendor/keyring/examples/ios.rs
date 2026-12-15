@@ -1,4 +1,5 @@
-use keyring::{Entry, Error};
+use keyring::Entry;
+use keyring::Error;
 
 #[no_mangle]
 extern "C" fn test() {

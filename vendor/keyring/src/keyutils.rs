@@ -104,11 +104,17 @@ with `--no-default-features` and `--features linux-no-secret-service`.
 
  */
 
-use super::credential::{
-    Credential, CredentialApi, CredentialBuilder, CredentialBuilderApi, CredentialPersistence,
-};
-use super::error::{decode_password, Error as ErrorCode, Result};
-use linux_keyutils::{KeyError, KeyRing, KeyRingIdentifier};
+use super::credential::Credential;
+use super::credential::CredentialApi;
+use super::credential::CredentialBuilder;
+use super::credential::CredentialBuilderApi;
+use super::credential::CredentialPersistence;
+use super::error::Error as ErrorCode;
+use super::error::Result;
+use super::error::decode_password;
+use linux_keyutils::KeyError;
+use linux_keyutils::KeyRing;
+use linux_keyutils::KeyRingIdentifier;
 
 /// Representation of a keyutils credential.
 ///
@@ -344,10 +350,13 @@ fn wrap(err: KeyError) -> Box<dyn std::error::Error + Send + Sync> {
 
 #[cfg(test)]
 mod tests {
+    use crate::Entry;
+    use crate::Error;
     use crate::credential::CredentialPersistence;
-    use crate::{tests::generate_random_string, Entry, Error};
+    use crate::tests::generate_random_string;
 
-    use super::{default_credential_builder, KeyutilsCredential};
+    use super::KeyutilsCredential;
+    use super::default_credential_builder;
 
     #[test]
     fn test_persistence() {
