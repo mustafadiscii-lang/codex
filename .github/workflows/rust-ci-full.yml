@@ -236,19 +236,12 @@ jobs:
           echo 'PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/1.0/lib/pkgconfig' >> "$GITHUB_ENV"
           echo 'PKG_CONFIG_ALLOW_CROSS=1' >> "$GITHUB_ENV"
 
-      - name: Locate MSVC SDK
+      - name: Build Windows GStreamer development SDK
         if: runner.os == 'Windows'
         shell: pwsh
         env:
           TARGET: ${{ matrix.target }}
-        run: |
-          $arch = if ($env:TARGET -like 'aarch64*') { 'arm64' } else { 'x86_64' };
-          $root = Join-Path $env:ProgramFiles "gstreamer\1.0\msvc_$arch";
-          if (Test-Path "$root\lib\pkgconfig\gstreamer-1.0.pc") {
-            "$root\bin" >> $env:GITHUB_PATH;
-            "PKG_CONFIG_PATH=$root\lib\pkgconfig" >> $env:GITHUB_ENV;
-            "PKG_CONFIG_ALLOW_CROSS=1" >> $env:GITHUB_ENV
-          }
+        run: '& "$env:GITHUB_WORKSPACE/.github/scripts/ci-gst-windows.ps1"'
       - name: Install Linux build dependencies
         if: ${{ runner.os == 'Linux' }}
         shell: bash
