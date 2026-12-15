@@ -3416,7 +3416,6 @@ dependencies = [
 name = "codex-external-agent-migration"
 version = "0.0.0"
 dependencies = [
- "chrono",
  "codex-analytics",
  "codex-app-server-protocol",
  "codex-config",
@@ -3431,6 +3430,7 @@ dependencies = [
  "codex-rollout",
  "codex-thread-store",
  "codex-utils-output-truncation",
+ "jiff",
  "pretty_assertions",
  "serde",
  "serde_json",
