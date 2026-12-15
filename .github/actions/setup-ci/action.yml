@@ -76,8 +76,17 @@ runs:
       shell: bash
       run: echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
 
+    - name: Retry transient Windows downloads for DotSlash
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/dotslash-retry"
+        printf "retry = 3\nretry-all-errors\nretry-delay = 4\nretry-max-time = 80" > "$RUNNER_TEMP/dotslash-retry/.curlrc"
+
     - name: Install DotSlash
       uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a # v2
+      env:
+        CURL_HOME: ${{ runner.os == 'Windows' && format('{0}/dotslash-retry', runner.temp) || env.CURL_HOME }}
 
     - name: Install just
       uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1

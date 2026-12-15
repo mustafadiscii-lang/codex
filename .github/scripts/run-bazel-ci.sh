@@ -264,6 +264,9 @@ fi
 
 post_config_bazel_args=()
 if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; then
+  if [[ $windows_cross_compile -eq 1 && "$ci_config" == ci-windows ]]; then
+    post_config_bazel_args+=('--@rules_rust//rust/settings:extra_exec_rustc_flag=-Clink-arg=legacy_stdio_definitions.lib')
+  fi
   has_host_platform_override=0
   for arg in "${bazel_args[@]}"; do
     if [[ "$arg" == --host_platform=* ]]; then
