@@ -164,7 +164,9 @@ fn codex_signature() -> gix::actor::Signature {
         name: "Codex".into(),
         email: "noreply@openai.com".into(),
         time: gix::date::Time {
-            seconds: chrono::Utc::now().timestamp(),
+            seconds: jiff::Timestamp::now()
+                .as_nanosecond()
+                .div_euclid(1_000_000_000) as i64,
             offset: 0,
         },
     }
