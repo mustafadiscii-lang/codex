@@ -608,6 +608,8 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+keyring = { path = "../vendor/keyring" }
+i18n-config = { path = "../vendor/i18n-config" }
 rama-dns = { path = "../vendor/rama-dns" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }
