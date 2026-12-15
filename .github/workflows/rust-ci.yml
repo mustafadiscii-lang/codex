@@ -182,7 +182,7 @@ jobs:
             timeout_minutes: 30
           - name: Windows
             runner: windows-x64
-            timeout_minutes: 30
+            timeout_minutes: 60
             runs_on: windows-2025
     steps:
       - name: Check whether argument comment lint should run
