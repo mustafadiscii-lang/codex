@@ -4,6 +4,7 @@ use codex_config::CloudConfigFragment;
 use codex_config::CloudConfigTomlBundle;
 use codex_config::CloudRequirementsFragment;
 use codex_config::CloudRequirementsTomlBundle;
+use jiff::SignedDuration;
 use pretty_assertions::assert_eq;
 use std::path::Path;
 use tempfile::tempdir;
@@ -38,11 +39,11 @@ fn signed_cache_file(
 }
 
 fn valid_signed_payload() -> CloudConfigBundleCacheSignedPayload {
-    let cached_at = Utc::now();
+    let cached_at = Timestamp::now();
     CloudConfigBundleCacheSignedPayload {
         version: CLOUD_CONFIG_BUNDLE_CACHE_VERSION,
         cached_at,
-        expires_at: cached_at + ChronoDuration::minutes(30),
+        expires_at: cached_at + SignedDuration::from_mins(30),
         chatgpt_user_id: Some("user-12345".to_string()),
         account_id: Some("account-12345".to_string()),
         bundle: test_bundle(),
@@ -81,7 +82,7 @@ async fn save_writes_signed_payload_and_loads_for_matching_identity() {
             .expect("parse cache");
     assert!(
         cache_file.signed_payload.expires_at
-            <= cache_file.signed_payload.cached_at + ChronoDuration::minutes(60)
+            <= cache_file.signed_payload.cached_at + SignedDuration::from_mins(60)
     );
     assert!(cache_file.signed_payload.expires_at > cache_file.signed_payload.cached_at);
     assert_eq!(
@@ -182,7 +183,7 @@ async fn load_rejects_expired_cache() {
     let codex_home = tempdir().expect("tempdir");
     let cache = create_test_cache(codex_home.path());
     let mut signed_payload = valid_signed_payload();
-    signed_payload.expires_at = Utc::now() - ChronoDuration::seconds(1);
+    signed_payload.expires_at = Timestamp::now() - SignedDuration::from_secs(1);
     write_cache_file(&cache, &signed_cache_file(signed_payload));
 
     assert_eq!(

@@ -1,0 +1,29 @@
+diff --git a/rust/private/rustc.bzl b/rust/private/rustc.bzl
+--- a/rust/private/rustc.bzl
++++ b/rust/private/rustc.bzl
+@@ -1122,2 +1122,5 @@
+     # Wrapper args first
+     process_wrapper_flags = ctx.actions.args()
++    if toolchain.target_os == "windows":
++        process_wrapper_flags.set_param_file_format("multiline")
++        process_wrapper_flags.use_param_file("--wrapper-params=%s", use_always = True)
+diff --git a/util/process_wrapper/options.rs b/util/process_wrapper/options.rs
+--- a/util/process_wrapper/options.rs
++++ b/util/process_wrapper/options.rs
+@@ -133,7 +133,13 @@
+-    let mut child_args = match flags
+-        .parse(env::args().collect())
+-        .map_err(OptionError::FlagError)?
++    let mut wrapper_args: Vec<String> = env::args().collect();
++    if let Some(path) = wrapper_args
++        .get(1)
++        .and_then(|s| s.strip_prefix("--wrapper-params="))
+     {
++        let content = std::fs::read_to_string(path)
++            .map_err(|e| OptionError::Generic(format!("Cannot read {path}: {e}")))?;
++        wrapper_args.splice(1..2, content.lines().map(str::to_owned));
++    }
++    let mut child_args = match flags.parse(wrapper_args).map_err(OptionError::FlagError)? {
+         ParseOutcome::Help(help) => {
+             eprintln!("{help}");
+             exit(0);

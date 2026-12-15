@@ -4,8 +4,6 @@ use crate::rate_limits::parse_promo_message;
 use crate::rate_limits::parse_rate_limit_for_limit;
 use crate::rate_limits::parse_rate_limit_reached_type;
 use base64::Engine;
-use chrono::DateTime;
-use chrono::Utc;
 use codex_protocol::auth::PlanType;
 use codex_protocol::error::CodexErr;
 use codex_protocol::error::CodexErrorDetails;
@@ -146,10 +144,12 @@ pub fn map_api_error(err: ApiError) -> CodexErr {
                                     snapshot.rate_limit_reached_type = rate_limit_reached_type;
                                     snapshot
                                 });
-                            let resets_at = err
-                                .error
-                                .resets_at
-                                .and_then(|seconds| DateTime::<Utc>::from_timestamp(seconds, 0));
+                            let resets_at = err.error.resets_at.and_then(|seconds| {
+                                jiff::Timestamp::from_second(seconds)
+                                    .ok()
+                                    .map(std::time::SystemTime::from)
+                                    .map(Into::into)
+                            });
                             return CodexErr::UsageLimitReached(UsageLimitReachedError {
                                 plan_type: err.error.plan_type,
                                 resets_at,

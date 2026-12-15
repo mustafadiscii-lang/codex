@@ -1,20 +1,25 @@
 use super::*;
-use chrono::TimeDelta;
 use codex_login::AuthHeaders;
 use pretty_assertions::assert_eq;
 
 #[test]
 fn catalog_cache_freshness_honors_ttl() {
-    let now = Utc::now();
+    let now = jiff::Timestamp::now();
 
     assert!(!is_fresh(/*fetched_at*/ None, now));
     assert!(is_fresh(Some(now), now));
-    assert!(is_fresh(Some(now - TimeDelta::hours(3)), now,));
-    assert!(!is_fresh(
-        Some(now - TimeDelta::hours(3) - TimeDelta::milliseconds(1)),
+    assert!(is_fresh(
+        Some(now - jiff::SignedDuration::from_hours(3)),
         now,
     ));
-    assert!(!is_fresh(Some(now + TimeDelta::milliseconds(1)), now));
+    assert!(!is_fresh(
+        Some(now - jiff::SignedDuration::from_hours(3) - jiff::SignedDuration::from_millis(1)),
+        now,
+    ));
+    assert!(!is_fresh(
+        Some(now + jiff::SignedDuration::from_millis(1)),
+        now
+    ));
 }
 
 #[test]
@@ -141,7 +146,7 @@ fn header_auth_does_not_cache_private_catalogs_without_a_stable_identity() {
 
         let insecure_cache = RemotePluginCatalogDiskCache {
             schema_version: REMOTE_PLUGIN_CATALOG_DISK_CACHE_SCHEMA_VERSION,
-            fetched_at: Some(Utc::now()),
+            fetched_at: Some(jiff::Timestamp::now()),
             plugins: Vec::new(),
         };
         let contents = serde_json::to_string_pretty(&insecure_cache).expect("serialize cache");

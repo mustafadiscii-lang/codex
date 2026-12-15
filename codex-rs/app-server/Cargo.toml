@@ -121,6 +121,7 @@ tikv-jemallocator = { workspace = true }
 codex-windows-sandbox = { workspace = true }
 
 [dev-dependencies]
+jiff = { workspace = true, features = ["serde"] }
 app_test_support = { workspace = true }
 axum = { workspace = true, default-features = false, features = [
     "http1",

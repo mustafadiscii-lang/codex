@@ -1,17 +1,14 @@
 use crate::memory_extensions_root;
-use chrono::DateTime;
-use chrono::Duration;
-use chrono::NaiveDateTime;
-use chrono::Utc;
 use std::path::Path;
 use tracing::warn;
 
 pub async fn prune_old_extension_resources(memory_root: &Path) {
-    prune_old_extension_resources_with_now(memory_root, Utc::now()).await
+    prune_old_extension_resources_with_now(memory_root, jiff::Timestamp::now()).await
 }
 
-async fn prune_old_extension_resources_with_now(memory_root: &Path, now: DateTime<Utc>) {
-    let cutoff = now - Duration::days(crate::extension_resources::RETENTION_DAYS);
+async fn prune_old_extension_resources_with_now(memory_root: &Path, now: jiff::Timestamp) {
+    let cutoff =
+        now - jiff::SignedDuration::from_hours(24 * crate::extension_resources::RETENTION_DAYS);
     let extensions_root = memory_extensions_root(memory_root);
     let mut extensions = match tokio::fs::read_dir(&extensions_root).await {
         Ok(extensions) => extensions,
@@ -87,12 +84,15 @@ async fn prune_old_extension_resources_with_now(memory_root: &Path, now: DateTim
     }
 }
 
-fn resource_timestamp(file_name: &str) -> Option<DateTime<Utc>> {
+fn resource_timestamp(file_name: &str) -> Option<jiff::Timestamp> {
     let timestamp = file_name.get(..19)?;
-    let naive =
-        NaiveDateTime::parse_from_str(timestamp, crate::extension_resources::FILENAME_TS_FORMAT)
-            .ok()?;
-    Some(DateTime::from_naive_utc_and_offset(naive, Utc))
+    Some(
+        jiff::civil::DateTime::strptime(crate::extension_resources::FILENAME_TS_FORMAT, timestamp)
+            .ok()?
+            .to_zoned(jiff::tz::TimeZone::UTC)
+            .ok()?
+            .timestamp(),
+    )
 }
 
 #[cfg(test)]

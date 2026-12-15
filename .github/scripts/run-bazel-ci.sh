@@ -264,6 +264,18 @@ fi
 
 post_config_bazel_args=()
 if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; then
+  if [[ $windows_cross_compile -eq 1 && "$ci_config" == ci-windows ]]; then
+    has_target_override=0
+    for arg in "${bazel_args[@]}"; do
+      if [[ "$arg" == --platforms=* ]]; then
+        has_target_override=1
+        break
+      fi
+    done
+    if [[ $has_target_override -eq 0 ]]; then
+      post_config_bazel_args+=("--platforms=//:windows_x86_64_gnullvm" "--extra_toolchains=@rust_toolchains//:all")
+    fi
+  fi
   has_host_platform_override=0
   for arg in "${bazel_args[@]}"; do
     if [[ "$arg" == --host_platform=* ]]; then
@@ -273,11 +285,11 @@ if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; the
   done
 
   if [[ $has_host_platform_override -eq 0 ]]; then
-    # Use the MSVC Windows platform for jobs that need helper binaries like
-    # Rust test wrappers and V8 generators to resolve a compatible toolchain.
-    # Callers that need a different Windows target platform should pass an
-    # explicit `--platforms=...` flag.
-    post_config_bazel_args+=("--host_platform=//:local_windows_msvc")
+    if [[ $windows_cross_compile -eq 1 && ${BUILDBUDDY_API_KEY:-} == "" ]]; then
+      post_config_bazel_args+=("--host_platform=//:local_windows")
+    else
+      post_config_bazel_args+=("--host_platform=//:local_windows_msvc")
+    fi
   fi
 fi
 

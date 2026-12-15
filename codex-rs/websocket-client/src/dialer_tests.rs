@@ -14,7 +14,6 @@ use rcgen::CertifiedKey;
 use rcgen::generate_simple_self_signed;
 use rustls::ClientConfig;
 use rustls::RootCertStore;
-use rustls::ServerConfig;
 use rustls::pki_types::CertificateDer;
 use rustls::pki_types::PrivateKeyDer;
 use rustls::pki_types::PrivatePkcs8KeyDer;
@@ -266,7 +265,7 @@ async fn no_proxy_subprocess_probe() {
                 .add(CertificateDer::from(certificate))
                 .expect("proxy certificate should be trusted");
             Arc::new(
-                ClientConfig::builder()
+                codex_utils_rustls_provider::client_builder(rustls::DEFAULT_VERSIONS)
                     .with_root_certificates(roots)
                     .with_no_client_auth(),
             )
@@ -686,7 +685,7 @@ fn test_tls_configs() -> (Arc<ClientConfig>, TlsAcceptor, CertificateDer<'static
             .expect("test certificate should generate");
     let certificate = cert.der().clone();
     let private_key = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(signing_key.serialize_der()));
-    let server_config = ServerConfig::builder()
+    let server_config = codex_utils_rustls_provider::server_builder(rustls::DEFAULT_VERSIONS)
         .with_no_client_auth()
         .with_single_cert(vec![certificate.clone()], private_key)
         .expect("test server config should build");
@@ -695,7 +694,7 @@ fn test_tls_configs() -> (Arc<ClientConfig>, TlsAcceptor, CertificateDer<'static
     roots
         .add(certificate.clone())
         .expect("test certificate should be trusted");
-    let client_config = ClientConfig::builder()
+    let client_config = codex_utils_rustls_provider::client_builder(rustls::DEFAULT_VERSIONS)
         .with_root_certificates(roots)
         .with_no_client_auth();
 
