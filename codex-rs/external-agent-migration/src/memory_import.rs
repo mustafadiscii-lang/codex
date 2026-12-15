@@ -81,7 +81,11 @@ pub(super) async fn import(
     if copy_outcome.workspace_changed
         && let Err(err) = state_db
             .memories()
-            .enqueue_global_consolidation(chrono::Utc::now().timestamp())
+            .enqueue_global_consolidation(
+                jiff::Timestamp::now()
+                    .as_nanosecond()
+                    .div_euclid(1_000_000_000) as i64,
+            )
             .await
     {
         tracing::warn!(error = %err, "failed to enqueue imported memory consolidation");

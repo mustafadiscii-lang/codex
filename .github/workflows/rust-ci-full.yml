@@ -77,8 +77,9 @@ jobs:
         if: ${{ steps.cargo_dylint_cache.outputs.cache-hit != 'true' }}
         shell: bash
         run: |
-          cargo install --locked cargo-dylint --version "$CARGO_DYLINT_VERSION"
-          cargo install --locked dylint-link --version "$DYLINT_LINK_VERSION"
+          rustup toolchain install 1.97.0 --profile minimal
+          cargo +1.97.0 install --locked cargo-dylint --version "$CARGO_DYLINT_VERSION"
+          cargo +1.97.0 install --locked dylint-link --version "$DYLINT_LINK_VERSION"
       - name: Check Python wrapper syntax
         run: python3 -m py_compile tools/argument-comment-lint/wrapper_common.py tools/argument-comment-lint/run.py tools/argument-comment-lint/run-prebuilt-linter.py tools/argument-comment-lint/test_wrapper_common.py
       - name: Test Python wrapper helpers
@@ -101,7 +102,7 @@ jobs:
       matrix:
         include:
           - name: Linux
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
           - name: macOS
             runner: macos-15
           - name: Windows
@@ -173,22 +174,22 @@ jobs:
           - runner: macos-15
             target: x86_64-apple-darwin
             profile: dev
-          - runner: ubuntu-24.04
+          - runner: ubuntu-26.04
             target: x86_64-unknown-linux-musl
             profile: dev
-            runs_on: ubuntu-24.04
-          - runner: ubuntu-24.04
+            runs_on: ubuntu-26.04
+          - runner: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
             profile: dev
-            runs_on: ubuntu-24.04
-          - runner: ubuntu-24.04-arm
+            runs_on: ubuntu-26.04
+          - runner: ubuntu-26.04-arm
             target: aarch64-unknown-linux-musl
             profile: dev
-            runs_on: ubuntu-24.04-arm
-          - runner: ubuntu-24.04-arm
+            runs_on: ubuntu-26.04-arm
+          - runner: ubuntu-26.04-arm
             target: aarch64-unknown-linux-gnu
             profile: dev
-            runs_on: ubuntu-24.04-arm
+            runs_on: ubuntu-26.04-arm
           - runner: windows-x64
             target: x86_64-pc-windows-msvc
             profile: dev
@@ -205,14 +206,14 @@ jobs:
           - runner: macos-15
             target: aarch64-apple-darwin
             profile: release
-          - runner: ubuntu-24.04
+          - runner: ubuntu-26.04
             target: x86_64-unknown-linux-musl
             profile: release
-            runs_on: ubuntu-24.04
-          - runner: ubuntu-24.04-arm
+            runs_on: ubuntu-26.04
+          - runner: ubuntu-26.04-arm
             target: aarch64-unknown-linux-musl
             profile: release
-            runs_on: ubuntu-24.04-arm
+            runs_on: ubuntu-26.04-arm
           - runner: windows-x64
             target: x86_64-pc-windows-msvc
             profile: release
@@ -227,6 +228,27 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-ci
+      - name: Configure macOS GStreamer
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          bash "$GITHUB_WORKSPACE/.github/scripts/ci-gst-mac.sh"
+          echo 'PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/1.0/lib/pkgconfig' >> "$GITHUB_ENV"
+          echo 'PKG_CONFIG_ALLOW_CROSS=1' >> "$GITHUB_ENV"
+
+      - name: Locate MSVC SDK
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          $arch = if ($env:TARGET -like 'aarch64*') { 'arm64' } else { 'x86_64' };
+          $root = Join-Path $env:ProgramFiles "gstreamer\1.0\msvc_$arch";
+          if (Test-Path "$root\lib\pkgconfig\gstreamer-1.0.pc") {
+            "$root\bin" >> $env:GITHUB_PATH;
+            "PKG_CONFIG_PATH=$root\lib\pkgconfig" >> $env:GITHUB_ENV;
+            "PKG_CONFIG_ALLOW_CROSS=1" >> $env:GITHUB_ENV
+          }
       - name: Install Linux build dependencies
         if: ${{ runner.os == 'Linux' }}
         shell: bash
@@ -234,7 +256,7 @@ jobs:
           set -euo pipefail
           if command -v apt-get >/dev/null 2>&1; then
             sudo apt-get update -y
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev libasound2-dev
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev libasound2-dev libglib2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
           fi
       - uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582 # 1.95.0
         with:
@@ -447,10 +469,10 @@ jobs:
     secrets: inherit
 
   tests_linux_x64_remote:
-    name: Tests — ubuntu-24.04 - x86_64-unknown-linux-gnu (remote)
+    name: Tests — ubuntu-26.04 - x86_64-unknown-linux-gnu (remote)
     uses: ./.github/workflows/rust-ci-full-nextest-platform.yml
     with:
-      runner: ubuntu-24.04
+      runner: ubuntu-26.04
       target: x86_64-unknown-linux-gnu
       profile: ci-test
       artifact_id: linux-x64-remote
@@ -459,10 +481,10 @@ jobs:
     secrets: inherit
 
   tests_linux_arm64:
-    name: Tests — ubuntu-24.04-arm - aarch64-unknown-linux-gnu
+    name: Tests — ubuntu-26.04-arm - aarch64-unknown-linux-gnu
     uses: ./.github/workflows/rust-ci-full-nextest-platform.yml
     with:
-      runner: ubuntu-24.04-arm
+      runner: ubuntu-26.04-arm
       target: aarch64-unknown-linux-gnu
       profile: ci-test
       artifact_id: linux-arm64
