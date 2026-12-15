@@ -11,7 +11,6 @@ from ._approval_mode import (
     _approval_mode_override_settings,
     _approval_mode_settings,
 )
-from .errors import InvalidRequestError
 from ._initialize_metadata import validate_initialize_metadata
 from ._inputs import (
     ImageInput as ImageInput,
@@ -43,6 +42,7 @@ from ._run import (
 from ._sandbox import Sandbox as Sandbox, _sandbox_mode, _sandbox_policy
 from .async_client import AsyncCodexClient
 from .client import CodexClient, CodexConfig
+from .errors import InvalidRequestError
 from .generated.v2_all import (
     ApiKeyLoginAccountParams,
     GetAccountParams,
@@ -721,7 +721,6 @@ class AsyncThread:
         return await self._codex._client.thread_compact(self.id)
 
 
-
 def _retry_start(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
@@ -735,7 +734,9 @@ def _retry_start(func):
                     time.sleep(0.05)
                 else:
                     raise
+
     return wrapper
+
 
 def _retry_start_async(func):
     @functools.wraps(func)
@@ -750,7 +751,9 @@ def _retry_start_async(func):
                     await asyncio.sleep(0.05)
                 else:
                     raise
+
     return wrapper
+
 
 @dataclass(slots=True)
 class TurnHandle:

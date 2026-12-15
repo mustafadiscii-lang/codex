@@ -74,7 +74,23 @@ jobs:
           persist-credentials: false
 
       - uses: ./.github/actions/setup-ci
+      - uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: ${{ inputs.target }}
+      - name: Configure macOS GStreamer
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          bash "$GITHUB_WORKSPACE/.github/scripts/ci-gst-mac.sh"
+          echo 'PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/1.0/lib/pkgconfig' >> "$GITHUB_ENV"
+          echo 'PKG_CONFIG_ALLOW_CROSS=1' >> "$GITHUB_ENV"
 
+      - name: Build Windows GStreamer development SDK
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          TARGET: ${{ inputs.target }}
+        run: '& "$env:GITHUB_WORKSPACE/.github/scripts/ci-gst-windows.ps1"'
       - name: Install Linux build dependencies
         if: ${{ runner.os == 'Linux' }}
         shell: bash
@@ -82,7 +98,7 @@ jobs:
           set -euo pipefail
           if command -v apt-get >/dev/null 2>&1; then
             sudo apt-get update -y
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev libasound2-dev bubblewrap
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev libasound2-dev libglib2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev bubblewrap
           fi
 
       - uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582 # 1.95.0
@@ -289,7 +305,20 @@ jobs:
           persist-credentials: false
 
       - uses: ./.github/actions/setup-ci
+      - name: Configure macOS GStreamer
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          bash "$GITHUB_WORKSPACE/.github/scripts/ci-gst-mac.sh"
+          echo 'PKG_CONFIG_PATH=/Library/Frameworks/GStreamer.framework/Versions/1.0/lib/pkgconfig' >> "$GITHUB_ENV"
+          echo 'PKG_CONFIG_ALLOW_CROSS=1' >> "$GITHUB_ENV"
 
+      - name: Build Windows GStreamer development SDK
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          TARGET: ${{ inputs.target }}
+        run: '& "$env:GITHUB_WORKSPACE/.github/scripts/ci-gst-windows.ps1"'
       - name: Install Linux build dependencies
         if: ${{ runner.os == 'Linux' }}
         shell: bash
@@ -297,7 +326,7 @@ jobs:
           set -euo pipefail
           if command -v apt-get >/dev/null 2>&1; then
             sudo apt-get update -y
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev libasound2-dev bubblewrap
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev libasound2-dev libglib2.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev bubblewrap
           fi
 
       - uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582 # 1.95.0

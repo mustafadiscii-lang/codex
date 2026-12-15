@@ -129,7 +129,8 @@ fn real_decoder_renders_current_rtp_and_rejects_pre_epoch_arrivals() {
                             ..Default::default()
                         },
                         payload: encoded.into(),
-                    }),
+                    })
+                    .into(),
                 })
                 .unwrap();
             let mut packet = incoming.take().unwrap().unwrap();
