@@ -2632,7 +2632,6 @@ name = "codex-cloud-config"
 version = "0.0.0"
 dependencies = [
  "base64 0.22.1",
- "chrono",
  "codex-agent-identity",
  "codex-backend-client",
  "codex-config",
@@ -2642,6 +2641,7 @@ dependencies = [
  "codex-otel",
  "codex-protocol",
  "hmac 0.12.1",
+ "jiff",
  "pretty_assertions",
  "serde",
  "serde_json",
