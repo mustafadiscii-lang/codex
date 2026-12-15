@@ -51,3 +51,11 @@ fn converts_error_tool_result_blocks_to_bounded_external_agent_tags() {
          [/external_agent_tool_result]"
     );
 }
+
+#[test]
+fn parse_timestamp_handles_offsets_and_pre_epoch_fractions() {
+    assert_eq!(parse_timestamp("1969-12-31T23:59:59.999Z"), Some(-1));
+    assert_eq!(parse_timestamp("1970-01-01T03:00:00+03:00"), Some(0));
+    assert_eq!(parse_timestamp("2023-02-29T00:00:00Z"), None);
+    assert_eq!(parse_timestamp("not-a-date"), None);
+}

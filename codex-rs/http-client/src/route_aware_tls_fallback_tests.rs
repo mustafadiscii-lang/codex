@@ -341,7 +341,7 @@ fn spawn_successful_tls_fallback_server() -> io::Result<SuccessfulTlsFallbackSer
     let certificate = cert.der().clone();
     let private_key = PrivateKeyDer::from(signing_key);
     let tls_config = Arc::new(
-        rustls::ServerConfig::builder()
+        codex_utils_rustls_provider::server_builder(rustls::DEFAULT_VERSIONS)
             .with_no_client_auth()
             .with_single_cert(vec![certificate.clone()], private_key)
             .map_err(io::Error::other)?,

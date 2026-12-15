@@ -1,0 +1,37 @@
+name: Windows voice SDK validation
+on:
+  push:
+    branches:
+      - ai28/ci-platform
+    paths:
+      - .github/scripts/ci-gst-windows.ps1
+      - .github/voice-sdk/vcpkg.json
+      - .github/workflows/voice-sdk-validation.yml
+permissions:
+  contents: read
+jobs:
+  sdk:
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            target: x86_64-pc-windows-msvc
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Run CI Script
+        shell: pwsh
+        run: ./.github/scripts/ci-gst-windows.ps1
+        env:
+          TARGET: ${{ matrix.target }}
+      - name: Check voice SDK compiler and linker flags
+        shell: pwsh
+        run: |
+          & $env:PKG_CONFIG --libs --cflags glib-2.0 gstreamer-app-1.0 gstreamer-audio-1.0

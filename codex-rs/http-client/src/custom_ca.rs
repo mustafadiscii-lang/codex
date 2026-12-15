@@ -280,7 +280,7 @@ fn build_rustls_client_config(
     }
 
     Ok(Arc::new(
-        ClientConfig::builder()
+        codex_utils_rustls_provider::client_builder(rustls::DEFAULT_VERSIONS)
             .with_root_certificates(root_store)
             .with_no_client_auth(),
     ))
