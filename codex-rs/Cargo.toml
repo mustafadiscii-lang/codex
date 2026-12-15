@@ -314,7 +314,7 @@ assert_matches = "1.5.0"
 async-channel = "2.3.1"
 async-io = "2.6.0"
 async-stream = "0.3.6"
-aws-config = "1"
+aws-config = "1.15.0"
 aws-credential-types = "1"
 aws-sigv4 = "1"
 aws-types = "1"
@@ -325,6 +325,7 @@ bm25 = "2.3.2"
 bytes = "1.10.1"
 chardetng = "0.1.17"
 chrono = "0.4.43"
+jiff = "0.2.23"
 clap = "4"
 clap_complete = "4"
 clatter = { version = "2.2.0", default-features = false, features = [
@@ -381,7 +382,7 @@ lazy_static = "1"
 libc = "0.2.182"
 # Keep SQLx's bundled SQLite on a version containing the WAL-reset corruption fix:
 # https://www.sqlite.org/wal.html#the_wal_reset_bug
-libsqlite3-sys = { version = "0.37", default-features = false }
+libsqlite3-sys = { version = "0.39", default-features = false }
 log = "0.4"
 lru = "0.18.2"
 maplit = "1.0.2"
@@ -419,7 +420,7 @@ rcgen = { version = "0.14.7", default-features = false, features = [
 regex = "1.12.3"
 regex-lite = "0.1.8"
 reqwest = { version = "0.12", features = ["cookies"] }
-rmcp = { version = "=3.2.0", default-features = false }
+rmcp = { version = "=3.9.0", default-features = false }
 runfiles = { git = "https://github.com/dzbarsky/rules_rust", rev = "b56cbaa8465e74127f1ea216f813cd377295ad81" }
 rustix = { version = "1.1.4", features = ["net"] }
 rustls = { version = "0.23", default-features = false, features = [
@@ -453,7 +454,7 @@ symphonia = { version = "0.6.0", default-features = false, features = [
 ] }
 socket2 = "0.6.1"
 # When bumping sqlx, audit the SQLite constructor deny list in clippy.toml.
-sqlx = { version = "0.9.0", default-features = false, features = [
+sqlx = { version = "0.9.1", default-features = false, features = [
     "chrono",
     "json",
     "macros",
@@ -516,7 +517,7 @@ which = "8"
 whoami = "1.6.1"
 wildmatch = "2.6.1"
 winapi-util = "0.1.11"
-zip = "2.4.2"
+zip = { version = "9.0.5", default-features = false, features = ["aes-crypto", "bzip2-rs", "deflate64", "deflate", "lzma", "ppmd", "time", "zstd", "xz"] }
 zstd = "0.13"
 
 wiremock = "0.6"
@@ -607,6 +608,7 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+rama-dns = { path = "../vendor/rama-dns" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }
 crossterm = { git = "https://github.com/openai-oss-forks/crossterm", rev = "45fecb9508105988f42fe6ff0441783ed3717f92" }
