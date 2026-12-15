@@ -28,7 +28,7 @@ async fn request_failures_classify_real_untrusted_certificate_handshakes() {
         rustls::pki_types::PrivatePkcs8KeyDer::from(certificate.signing_key.serialize_der()),
     );
     let configuration = Arc::new(
-        rustls::ServerConfig::builder()
+        codex_utils_rustls_provider::server_builder(rustls::DEFAULT_VERSIONS)
             .with_no_client_auth()
             .with_single_cert(vec![certificate.cert.der().clone()], private_key)
             .expect("TLS server should be configured"),

@@ -1,8 +1,5 @@
 use std::sync::Arc;
 
-use chrono::DateTime;
-use chrono::SecondsFormat;
-use chrono::Utc;
 use codex_protocol::ThreadId;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use futures::future::BoxFuture;
@@ -67,7 +64,7 @@ pub struct HookPayload {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub client: Option<String>,
     #[serde(serialize_with = "serialize_triggered_at")]
-    pub triggered_at: DateTime<Utc>,
+    pub triggered_at: jiff::Timestamp,
     pub hook_event: HookEvent,
 }
 
@@ -80,11 +77,11 @@ pub struct HookEventAfterAgent {
     pub last_assistant_message: Option<String>,
 }
 
-fn serialize_triggered_at<S>(value: &DateTime<Utc>, serializer: S) -> Result<S::Ok, S::Error>
+fn serialize_triggered_at<S>(value: &jiff::Timestamp, serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
 {
-    serializer.serialize_str(&value.to_rfc3339_opts(SecondsFormat::Secs, true))
+    serializer.serialize_str(&format!("{value:.0}"))
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -98,8 +95,6 @@ pub enum HookEvent {
 
 #[cfg(test)]
 mod tests {
-    use chrono::TimeZone;
-    use chrono::Utc;
     use codex_protocol::ThreadId;
     use codex_utils_absolute_path::test_support::PathBufExt;
     use codex_utils_absolute_path::test_support::test_path_buf;
@@ -119,10 +114,7 @@ mod tests {
             session_id,
             cwd: cwd.clone(),
             client: None,
-            triggered_at: Utc
-                .with_ymd_and_hms(2025, 1, 1, 0, 0, 0)
-                .single()
-                .expect("valid timestamp"),
+            triggered_at: "2025-01-01T00:00:00Z".parse().expect("valid timestamp"),
             hook_event: HookEvent::AfterAgent {
                 event: HookEventAfterAgent {
                     thread_id,

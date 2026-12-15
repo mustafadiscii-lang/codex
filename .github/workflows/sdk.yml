@@ -42,7 +42,7 @@ jobs:
 
   sdks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     environment:
       name: bazel
       deployment: false
@@ -93,7 +93,8 @@ jobs:
             --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
             --build_metadata=TAG_job=sdk \
             -- \
-            //codex-rs/cli:codex
+            //codex-rs/cli:codex \
+            //codex-rs/code-mode-host:codex-code-mode-host
 
           # Resolve the exact output file using the same wrapper/config path as
           # the build instead of guessing which Bazel convenience symlink is
@@ -129,6 +130,15 @@ jobs:
           install_dir="${GITHUB_WORKSPACE}/.tmp/sdk-ci"
           mkdir -p "${install_dir}"
           install -m 755 "${codex_bazel_output_path}" "${install_dir}/codex"
+          cquery_output=$(./.github/scripts/run-bazel-ci.sh -- cquery --output=files -- //codex-rs/code-mode-host:codex-code-mode-host | grep -E '^(/|bazel-out/)' | tail -n 1)
+
+          if [ -f "$cquery_output" ]; then
+            # Install the file with permissions 755
+            install -m 755 "$cquery_output" "${install_dir}/codex-code-mode-host"
+          else
+            echo "Error: Output file not found"
+            exit 1
+          fi
           echo "CODEX_EXEC_PATH=${install_dir}/codex" >> "$GITHUB_ENV"
 
       - name: Warm up Bazel-built codex

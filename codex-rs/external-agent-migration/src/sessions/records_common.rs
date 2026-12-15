@@ -59,9 +59,10 @@ pub(super) fn extract_message_text(content: &JsonValue) -> Option<ExtractedMessa
 }
 
 pub(super) fn parse_timestamp(timestamp: &str) -> Option<i64> {
-    chrono::DateTime::parse_from_rfc3339(timestamp)
+    timestamp
+        .parse::<jiff::Timestamp>()
         .ok()
-        .map(|value| value.timestamp())
+        .map(|value| value.as_nanosecond().div_euclid(1_000_000_000) as i64)
 }
 
 fn content_blocks(content: &JsonValue) -> Vec<JsonValue> {
