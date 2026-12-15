@@ -273,7 +273,7 @@ if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; the
       fi
     done
     if [[ $has_target_override -eq 0 ]]; then
-      post_config_bazel_args+=("--platforms=//:windows_x86_64_gnullvm")
+      post_config_bazel_args+=("--platforms=//:windows_x86_64_gnullvm" "--extra_toolchains=@rust_toolchains//:all")
     fi
   fi
   has_host_platform_override=0

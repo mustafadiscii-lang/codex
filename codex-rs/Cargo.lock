@@ -2091,7 +2091,6 @@ dependencies = [
  "async-channel",
  "base64 0.22.1",
  "bytes",
- "chrono",
  "codex-client",
  "codex-http-client",
  "codex-protocol",
@@ -2100,6 +2099,7 @@ dependencies = [
  "eventsource-stream",
  "futures",
  "http 1.4.0",
+ "jiff 0.2.23",
  "pretty_assertions",
  "regex-lite",
  "schemars 0.8.22",
@@ -3876,7 +3876,6 @@ name = "codex-memories-write"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "chrono",
  "codex-backend-client",
  "codex-config",
  "codex-core",
@@ -3898,6 +3897,7 @@ dependencies = [
  "codex-utils-template",
  "core_test_support",
  "futures",
+ "jiff 0.2.23",
  "pretty_assertions",
  "serde",
  "serde_json",

@@ -153,14 +153,15 @@ fn rollout_summary_format_error(err: std::fmt::Error) -> std::io::Error {
 pub fn rollout_summary_file_stem(memory: &Stage1Output) -> String {
     rollout_summary_file_stem_from_parts(
         memory.thread_id,
-        memory.source_updated_at,
+        jiff::Timestamp::try_from(std::time::SystemTime::from(memory.source_updated_at))
+            .expect("valid timestamp"),
         memory.rollout_slug.as_deref(),
     )
 }
 
 fn rollout_summary_file_stem_from_parts(
     thread_id: codex_protocol::ThreadId,
-    source_updated_at: chrono::DateTime<chrono::Utc>,
+    source_updated_at: jiff::Timestamp,
     rollout_slug: Option<&str>,
 ) -> String {
     const ROLLOUT_SLUG_MAX_LEN: usize = 60;
@@ -176,13 +177,13 @@ fn rollout_summary_file_stem_from_parts(
                 .and_then(|uuid_timestamp| {
                     let (seconds, nanos) = uuid_timestamp.to_unix();
                     i64::try_from(seconds).ok().and_then(|secs| {
-                        chrono::DateTime::<chrono::Utc>::from_timestamp(secs, nanos)
+                        jiff::Timestamp::new(secs, i32::try_from(nanos).ok()?).ok()
                     })
                 })
                 .unwrap_or(source_updated_at);
             let short_hash_seed = (thread_uuid.as_u128() & 0xFFFF_FFFF) as u32;
             (
-                timestamp.format("%Y-%m-%dT%H-%M-%S").to_string(),
+                timestamp.strftime("%Y-%m-%dT%H-%M-%S").to_string(),
                 short_hash_seed,
             )
         }
@@ -194,7 +195,7 @@ fn rollout_summary_file_stem_from_parts(
                     .wrapping_add(u32::from(byte));
             }
             (
-                source_updated_at.format("%Y-%m-%dT%H-%M-%S").to_string(),
+                source_updated_at.strftime("%Y-%m-%dT%H-%M-%S").to_string(),
                 short_hash_seed,
             )
         }
